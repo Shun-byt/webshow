@@ -18,5 +18,15 @@
     "project_url": "",
     "path": "/sample/",
     "hasDeck": false
+  },
+  {
+    "name": "webfind",
+    "title": "Webfind 招标信息聚合分析平台",
+    "description": "聚合中国政府采购网、中国招标网等多源招标数据，支持关键词筛选、评分排序、自动生成分析报告",
+    "style": "b",
+    "date": "2026-07",
+    "project_url": "",
+    "path": "/webfind/",
+    "hasDeck": true
   }
 ]

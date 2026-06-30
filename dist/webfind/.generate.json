@@ -1,0 +1,14 @@
+{
+  "project": "webfind",
+  "style": "瑞士国际主义 (Style B)",
+  "styleKey": "b",
+  "theme": "ikb",
+  "slides": 8,
+  "title": "Webfind 招标信息聚合分析平台",
+  "subtitle": "多源招标数据聚合与智能分析",
+  "description": "聚合中国政府采购网、中国招标网等多源招标数据，支持关键词筛选、评分排序、自动生成分析报告",
+  "project_url": "",
+  "imageCount": 3,
+  "contentBody": "# Webfind — 招标信息聚合分析平台\n\n从 ccgp.gov.cn、chinabidding.com.cn、cqggzy.com 等多源自动采集招标公告数据。\n\n## 核心能力\n\n- 多源数据聚合：ccgp.gov.cn（中央+地方公告）、chinabidding.com.cn、重庆公共资源交易网\n- 智能关键词评分：系统、安全、网络、智能化、工程改造等\n- 自动生成结构化分析报告（TXT + HTML + PPTX 多格式输出）\n- 重点区域深度分析：南岸区 / 重庆 / 全国\n\n## 数据规模\n\n- 月均采集：50-100 条有效招标公告\n- 关键词覆盖：弱电、通信、网络、光缆、光纤、监控、智能化、AI、算力、安全等\n- 多格式输出：JSON 原始数据、TXT 聚合报告、SWISS 风格 HTML 展示、PPTX 演示\n\n## 南岸区重点分析\n\n2026年6月南岸区招标项目深度分析：\n\n- 智慧养老综合服务平台升级改造（121.50万元）\n- 5G执法记录仪及配套服务（144.20万元）\n- 胃肠镜系统采购（226.80万元）\n- 教育系统学生课桌椅采购（523.17万元）\n\n## 技术架构\n\n- Python 爬虫 + 数据清洗 + 评分算法\n- 关键词匹配与智能评分系统\n- 多格式报告生成引擎\n- Swiss 风格数据展示（单文件 HTML）",
+  "outputPath": "D:\\AI\\webshow\\dist\\webfind\\index.html"
+}

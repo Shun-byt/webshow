@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鍗楀哺鍖烘嫑鏍囬」鐩繁搴﹀垎鏋愭姤鍛?路 2026骞?鏈?/title>
+<style>
+  :root{--paper:#fafaf8;--paper-rgb:250,250,248;--ink:#0a0a0a;--ink-rgb:10,10,10;
+    --grey-1:#f0f0ee;--grey-2:#d4d4d2;--grey-3:#737373;
+    --accent:#002FA7;--accent-rgb:0,47,167;--accent-on:#ffffff;
+    --text-primary:#0a0a0a;--text-secondary:#525252;--text-helper:#737373;
+    --sans:"Inter","Helvetica Neue","Helvetica","Arial",system-ui,sans-serif;
+    --sans-zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+    --mono:"JetBrains Mono","SF Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);
+    font-family:var(--sans),var(--sans-zh);-webkit-font-smoothing:antialiased}
+  #deck{position:fixed;inset:0;display:flex;flex-wrap:nowrap;height:100vh;
+    transition:transform .9s cubic-bezier(.77,0,.175,1);z-index:10}
+  .slide{width:100vw;height:100vh;flex:0 0 100vw;position:relative;overflow:hidden;
+    padding:5.5vh 5vw 7vh;display:flex;flex-direction:column;background:var(--paper)}
+  .slide.accent-bg{background:var(--accent)!important;color:var(--accent-on)!important}
+  .canvas-card{flex:1;display:flex;flex-direction:column;width:100%;padding:5.6vh 5vw 4.4vh}
+  .chrome-min{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.12em;
+    margin-bottom:20px;font-family:var(--mono);text-transform:uppercase}
+  .h-hero{font-size:min(11vw,18vh);font-weight:200;line-height:.88;letter-spacing:-.05em}
+  .h-xl-zh{font-size:min(5.8vw,10.2vh);font-weight:200;line-height:.96;letter-spacing:-.035em}
+  .p-body{font-size:min(1.1vw,2vh);font-weight:400;line-height:1.6;color:var(--text-secondary)}
+  .divider{height:1px;background:var(--grey-2);width:100%;margin:20px 0}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%}
+  .kpi-item .num{font-size:min(4.5vw,8vh);font-weight:200;line-height:.88;letter-spacing:-.04em;
+    font-feature-settings:"tnum","ss01"}
+  .kpi-item .label{font-size:14px;font-weight:500;color:var(--text-helper);margin-top:4px}
+  .grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
+  .card{padding:16px;border:1px solid var(--grey-2);display:flex;flex-direction:column;gap:8px}
+  .card .num{font-size:min(2.4vw,4.2vh);font-weight:200;color:var(--accent);line-height:1}
+  .card h4{font-size:min(1.2vw,2vh);font-weight:500}
+  .card p{font-size:min(.85vw,1.6vh);font-weight:400;color:var(--text-secondary);line-height:1.5}
+  .stack-card{padding:16px;background:var(--grey-1);border-left:3px solid var(--accent);margin-bottom:12px}
+  .stack-card h3{font-size:min(1.6vw,2.8vh);font-weight:500;margin-bottom:8px}
+  .stack-card p{font-size:min(1vw,1.8vh);font-weight:400;color:var(--text-secondary);line-height:1.5}
+  .bottom-meta{margin-top:auto;padding-top:12px;font-size:13px;font-weight:500;
+    color:var(--text-helper);font-family:var(--mono)}
+  .split{display:flex;flex-direction:row;width:100vw;height:100vh}
+  .half{flex:1;display:flex;flex-direction:column;padding:8vh 4vw}
+  .half.b-accent{background:var(--accent);color:var(--accent-on)}
+  .statement{font-size:min(5.5vw,10vh);font-weight:200;line-height:1.1;letter-spacing:-.03em}
+  .t-cat{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.12em;font-family:var(--mono)}
+  .highlight-box{padding:16px;background:var(--grey-1);border-left:4px solid var(--accent);margin:12px 0}
+  .accent{color:var(--accent)}
+  .text-helper{color:var(--text-helper)}
+  canvas.bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:.33;pointer-events:none}
+  @media print{.slide{page-break-after:always;height:auto;overflow:visible}}
+</style>
+</head>
+<body>
+<canvas class="bg" aria-hidden="true"></canvas>
+<div id="deck">
+<!-- S01: Cover -->
+<section class="slide accent-bg" data-layout="S01">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:8vh 6vw">
+    <div class="chrome-min" style="color:rgba(255,255,255,.5)">Webfind · 2026.07</div>
+    <h1 class="h-hero" style="margin-top:4vh;max-width:90%;letter-spacing:-.01em;font-weight:400">
+      Webfind<br>招标信息聚合<br><span style="font-weight:400;font-style:italic;letter-spacing:.02em">多源 · 智能 · 分析</span>
+    </h1>
+    <div style="margin-top:auto;border-top:1px solid rgba(255,255,255,.2);padding-top:2vh;display:flex;gap:4vw;font-size:clamp(12px,1.2vw,18px);font-weight:300;opacity:.7">
+      <span>ccgp.gov.cn + chinabidding.cn</span>
+      <span>覆盖全国 · 智能评分</span>
+      <span>多格式输出</span>
+    </div>
+  </div>
+</section>
+
+<!-- S03: Split Statement 核心价值 -->
+<section class="slide" data-layout="S03">
+  <div class="split">
+    <div class="half b-accent" style="justify-content:center;flex:2">
+      <div style="font-size:clamp(11px,1vw,16px);font-weight:300;opacity:.5;letter-spacing:.12em;margin-bottom:3vh">VALUE</div>
+      <div style="font-size:clamp(24px,4.5vw,52px);font-weight:200;line-height:1.15;letter-spacing:-.02em">
+        从多源采集<br><span style="font-weight:300;font-style:italic">到智能分析</span>
+      </div>
+    </div>
+    <div class="half" style="justify-content:center;flex:3">
+      <div style="border-left:3px solid var(--accent);padding-left:24px">
+        <div style="margin-bottom:20px">
+          <div class="t-cat">痛点</div>
+          <p class="p-body">招标信息分散在多个政府平台，人工检索效率低、易遗漏。企业难以快速把握市场机会。</p>
+        </div>
+        <div style="margin-bottom:20px">
+          <div class="t-cat">方案</div>
+          <p class="p-body">自动化多源采集 + 关键词智能评分 + 多格式报告生成，一站式掌握招标动态。</p>
+        </div>
+        <div>
+          <div class="t-cat">产出</div>
+          <p class="p-body">TXT 聚合报告 · Swiss 风格 HTML · PPTX 演示 · Excel 数据透视</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S06: KPI Tower 数据规模 -->
+<section class="slide" data-layout="S06">
+  <div class="canvas-card">
+    <div class="chrome-min">DATA SCALE</div>
+    <h2 class="h-xl-zh" style="margin-bottom:2vh">数据规模与覆盖</h2>
+    <div class="kpi-row" style="margin-bottom:3vh">
+      <div class="kpi-item"><div class="num">50-100</div><div class="label">月均采集公告数</div></div>
+      <div class="kpi-item"><div class="num">3</div><div class="label">数据源平台</div></div>
+      <div class="kpi-item"><div class="num">12+</div><div class="label">关键词覆盖</div></div>
+      <div class="kpi-item"><div class="num">4</div><div class="label">输出格式</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1">
+      <div class="card"><div class="num">ccgp.gov.cn</div><h4>中国政府采购网</h4><p>中央公告 + 地方公告，覆盖全国各地招标信息</p></div>
+      <div class="card"><div class="num">chinabidding.cn</div><h4>中国招标网</h4><p>工程建设类招标公告，偏重基础设施与工程项目</p></div>
+      <div class="card"><div class="num">cqggzy.com</div><h4>重庆公共资源</h4><p>重庆市级招标信息，重点区域深度分析</p></div>
+      <div class="card"><div class="num">AI Scoring</div><h4>智能评分系统</h4><p>基于关键词权重对每条公告打分，自动排序重点</p></div>
+    </div>
+    <div class="bottom-meta" style="margin-top:1vh">数据源: ccgp.gov.cn / chinabidding.cn / cqggzy.com</div>
+  </div>
+</section>
+
+<!-- S04: Six Cells 智能评分关键词 -->
+<section class="slide" data-layout="S04">
+  <div class="canvas-card">
+    <div class="chrome-min">KEYWORD SCORING</div>
+    <h2 class="h-xl-zh" style="margin-bottom:2vh">智能关键词评分体系</h2>
+    <div class="grid-cards" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card"><div class="num" style="font-size:min(1.8vw,3vh)">10分</div><h4>系统 / 安全 / 网络</h4><p>IT 信息化项目，与数字化直接相关</p></div>
+      <div class="card"><div class="num" style="font-size:min(1.8vw,3vh)">10分</div><h4>改造 / 工程</h4><p>基础设施升级改造，预算通常较大</p></div>
+      <div class="card"><div class="num" style="font-size:min(1.8vw,3vh)">5分</div><h4>智能化 / AI / 算力</h4><p>前沿技术方向，战略价值高</p></div>
+      <div class="card"><div class="num" style="font-size:min(1.8vw,3vh)">5分</div><h4>光缆 / 光纤 / 监控</h4><p>通信与安防基础设施</p></div>
+      <div class="card"><div class="num" style="font-size:min(1.8vw,3vh)">5分</div><h4>电子 / 信息化</h4><p>政府数字化转型方向</p></div>
+      <div class="card"><div class="num" style="font-size:min(1.8vw,3vh)">3分</div><h4>其他匹配项</h4><p>弱电 / 专线 / 安全等辅助关键词</p></div>
+    </div>
+    <div class="bottom-meta">每条公告按关键词组合累计评分，自动排序重点关注</div>
+  </div>
+</section>
+
+<!-- S05: Three Layers 技术架构 -->
+<section class="slide" data-layout="S05">
+  <div class="canvas-card">
+    <div class="chrome-min">ARCHITECTURE</div>
+    <h2 class="h-xl-zh" style="margin-bottom:2vh">技术架构</h2>
+    <div class="stack-card"><h3>数据采集层</h3><p>基于 Python 爬虫，定时采集 ccgp.gov.cn、chinabidding.cn、cqggzy.com 等多源招标公告，支持中央公告、地方公告、结果公告等多种类型。</p></div>
+    <div class="stack-card"><h3>分析引擎层</h3><p>关键词智能匹配与评分系统、数据清洗与结构化、多维度分类（区域 / 类型 / 时间 / 预算）。</p></div>
+    <div class="stack-card"><h3>展示输出层</h3><p>TXT 聚合报告 · JSON 原始数据 · Swiss 风格 HTML 网页 · PPTX 演示文档 · Excel 数据表。</p></div>
+    <div class="bottom-meta">Python + JavaScript + HTML/CSS · 全静态输出</div>
+  </div>
+</section>
+
+<!-- S11: Horizontal Timeline 迭代路线 -->
+<section class="slide" data-layout="S11">
+  <div class="canvas-card">
+    <div class="chrome-min">TIMELINE</div>
+    <h2 class="h-xl-zh" style="margin-bottom:2vh">项目迭代</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center;padding:0 1vw">
+      <div style="display:grid;grid-template-columns:5vw 1px 1fr;gap:12px;align-items:start">
+        <div style="font-size:min(1.2vw,2.2vh);font-weight:500;color:var(--accent);font-family:var(--mono);text-align:right">2026/06</div>
+        <div style="background:var(--accent);width:1px;height:100%;min-height:40px"></div>
+        <div><p class="p-body" style="font-weight:500">数据采集脚本开发 · ccgp.gov.cn 爬虫上线</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:5vw 1px 1fr;gap:12px;align-items:start">
+        <div style="font-size:min(1.2vw,2.2vh);font-weight:500;color:var(--accent);font-family:var(--mono);text-align:right">2026/06</div>
+        <div style="background:var(--accent);width:1px;height:100%;min-height:40px"></div>
+        <div><p class="p-body" style="font-weight:500">关键词评分系统 · 多源聚合 · PPTX/HTML 输出引擎</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:5vw 1px 1fr;gap:12px;align-items:start">
+        <div style="font-size:min(1.2vw,2.2vh);font-weight:500;color:var(--accent);font-family:var(--mono);text-align:right">2026/07</div>
+        <div style="background:var(--accent);width:1px;height:100%;min-height:40px"></div>
+        <div><p class="p-body" style="font-weight:500">Swiss 风格 HTML 展示 · 南岸区深度分析 · 多平台部署</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:5vw 1px 1fr;gap:12px;align-items:start">
+        <div style="font-size:min(1.2vw,2.2vh);font-weight:500;color:var(--accent);font-family:var(--mono);text-align:right">规划</div>
+        <div style="background:var(--grey-2);width:1px;height:100%;min-height:40px"></div>
+        <div><p class="p-body" style="font-weight:400;color:var(--text-helper)">更多区域覆盖 · 实时推送 · 可视化仪表盘</p></div>
+      </div>
+    </div>
+    <div class="bottom-meta">持续迭代中 · 2026 Q3</div>
+  </div>
+</section>
+
+<!-- S22: Image Hero 成果展示 -->
+<section class="slide" data-layout="S22">
+  <div style="position:absolute;inset:0;background:var(--accent);opacity:.06;z-index:0"></div>
+  <div class="canvas-card" style="position:relative;z-index:1">
+    <div class="chrome-min">OUTPUT SHOWCASE</div>
+    <h2 class="h-xl-zh" style="margin-bottom:1vh">Swiss 风格分析报告</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;flex:1;align-content:center">
+      <div style="background:var(--grey-1);padding:min(2.4vw,4vh);border-left:4px solid var(--accent);display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:min(2.8vw,5vh);font-weight:200;color:var(--accent);line-height:1">55</div>
+        <div style="font-size:min(1vw,1.8vh);font-weight:500;margin-top:4px">南岸区招标记录</div>
+        <div style="font-size:clamp(11px,.8vw,14px);color:var(--text-helper);margin-top:8px">2026年6月，涵盖智慧养老、5G执法、医疗设备等</div>
+      </div>
+      <div style="background:var(--grey-1);padding:min(2.4vw,4vh);border-left:4px solid var(--accent);display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:min(2.8vw,5vh);font-weight:200;color:var(--accent);line-height:1">16</div>
+        <div style="font-size:min(1vw,1.8vh);font-weight:500;margin-top:4px">全国重点公告</div>
+        <div style="font-size:clamp(11px,.8vw,14px);color:var(--text-helper);margin-top:8px">ccgp.gov.cn + chinabidding.cn 智能评分筛选</div>
+      </div>
+      <div style="background:var(--grey-1);padding:min(2.4vw,4vh);border-left:4px solid var(--accent);display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:min(2.8vw,5vh);font-weight:200;color:var(--accent);line-height:1">4</div>
+        <div style="font-size:min(1vw,1.8vh);font-weight:500;margin-top:4px">输出格式</div>
+        <div style="font-size:clamp(11px,.8vw,14px);color:var(--text-helper);margin-top:8px">TXT · HTML · PPTX · XLSX 多格式报告</div>
+      </div>
+    </div>
+    <div class="bottom-meta">完整数据: bid_data.json · 报告: bidding_report_202607.txt</div>
+  </div>
+</section>
+
+<!-- S10: Split Closing 总结 -->
+<section class="slide" data-layout="S10">
+  <div class="split">
+    <div class="half b-accent" style="justify-content:center;flex:2.2">
+      <div style="font-size:clamp(11px,1vw,16px);font-weight:300;opacity:.5;letter-spacing:.12em;margin-bottom:3vh">SUMMARY</div>
+      <div style="font-size:clamp(24px,4vw,52px);font-weight:200;line-height:1.15;letter-spacing:-.02em">
+        招标信息<br><span style="font-weight:300;font-style:italic">一站掌握</span>
+      </div>
+    </div>
+    <div class="half" style="justify-content:center;flex:3.8">
+      <div style="border-left:3px solid var(--accent);padding-left:24px">
+        <div style="margin-bottom:20px">
+          <div class="t-cat">已完成</div>
+          <p class="p-body">多源数据采集、关键词智能评分、TXT/HTML/PPTX 多格式报告生成、南岸区深度分析。</p>
+        </div>
+        <div style="margin-bottom:20px">
+          <div class="t-cat">核心优势</div>
+          <p class="p-body">自动化运行、零人工干预、多格式覆盖、支持定制关键词和区域聚焦。</p>
+        </div>
+        <div style="margin-bottom:20px">
+          <div class="t-cat" style="color:var(--accent);font-weight:700">下一步</div>
+          <p class="p-body" style="font-weight:500;color:var(--text-primary)">扩大区域覆盖面 · 增加实时推送通知 · 构建可视化仪表盘 · 支持更多数据源</p>
+        </div>
+      </div>
+      <div class="bottom-meta" style="margin-top:auto">Generated by Codex 路 Data: ccgp.gov.cn / chinabidding.cn / cqggzy.com</div>
+    </div>
+  </div>
+</section></div>
+      <div style="font-size:clamp(24px,4vw,52px);font-weight:200;line-height:1.15;letter-spacing:-.02em">
+        鍗楀哺鍖烘嫑鏍囧競鍦?br><span style="font-weight:300;font-style:italic">鏈洪亣涓庢寫鎴?/span>
+      </div>
+    </div>
+    <div class="half" style="justify-content:center;flex:3.8">
+      <div style="border-left:3px solid var(--accent);padding-left:24px">
+        <div style="margin-bottom:24px">
+          <div class="t-cat">甯傚満瑙勬ā</div>
+          <p class="p-body">鏈湀鍗楀哺鍖哄彂甯?5鏉℃嫑鏍囪褰曪紝鍙姇椤圭洰16涓紝鎬婚绠楄秴2388涓囧厓锛屾嫑鏍囧競鍦烘寔缁椿璺冦€?/p>
+        </div>
+        <div style="margin-bottom:24px">
+          <div class="t-cat">甯傚満鏈洪亣</div>
+          <p class="p-body">鏁欒偛璁惧(523涓?銆佸尰鐤楄澶?227涓?銆佸煄甯傜鐞嗘湇鍔?207涓?涓轰笁澶ч噸鐐归噰璐鍩燂紝甯傚満绌洪棿骞块様锛岄€傚悎鏈夌浉鍏宠祫璐ㄧ殑浼佷笟鍙備笌銆?/p>
+        </div>
+        <div style="margin-bottom:24px">
+          <div class="t-cat" style="color:var(--accent);font-weight:700">琛屽姩寤鸿</div>
+          <p class="p-body" style="font-weight:500;color:var(--text-primary)">杩戜笁鏃?7/1-7/3)涓烘埅鏍囬珮宄版湡锛屼紭鍏堝叧娉ㄦ暀鑲茶妗屾閲囪喘(523涓?鍜屾櫤鎱у吇鑰佸钩鍙?122涓?銆傚尰鐤楄澶囬」鐩?227涓?鏃堕棿鍏呰锛屽彲鍦ㄥ厖鍒嗗噯澶囧悗浜?鏈?3鏃ュ墠鎶曢€掋€?/p>
+        </div>
+      </div>
+      <div class="bottom-meta" style="margin-top:auto">Generated by Codex 路 Data: cqggzy.com</div>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(function(){var D=document.getElementById("deck"),S=D.querySelectorAll(".slide"),L=S.length,c=0;
+function go(i){i=Math.max(0,Math.min(i,L-1));c=i;
+D.style.transform="translateX("+(-i*100)+"vw)";
+var dots=document.querySelectorAll(".nav-dot");
+for(var j=0;j<dots.length;j++)dots[j].style.background=j===i?"var(--accent)":"var(--grey-2)"}
+document.addEventListener("keydown",function(e){
+if(e.key==="ArrowRight"){e.preventDefault();go(c+1)}
+else if(e.key==="ArrowLeft"){e.preventDefault();go(c-1)}
+else if(e.key==="Home"){go(0)}else if(e.key==="End"){go(L-1)}});
+var t0=0;document.addEventListener("wheel",function(e){
+if(Date.now()-t0<500)return;t0=Date.now();
+if(e.deltaY>0||e.deltaX>0)go(c+1);else go(c-1)},{passive:true});
+var sx=0;document.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",function(e){
+var dx=e.changedTouches[0].clientX-sx;
+if(Math.abs(dx)>40){if(dx<0)go(c+1);else go(c-1)}},{passive:true});
+var nav=document.createElement("div");
+nav.style.cssText="position:fixed;bottom:2.5vh;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50";
+for(var i=0;i<L;i++){var dot=document.createElement("span");
+dot.className="nav-dot";
+dot.style.cssText="width:7px;height:7px;background:"+(i===0?"var(--accent)":"var(--grey-2)")+";cursor:pointer;transition:background .2s";
+dot.onclick=function(j){return function(){go(j)}}(i);
+nav.appendChild(dot)}
+document.body.appendChild(nav);go(0)})();
+</script>
+</body>
+</html>
