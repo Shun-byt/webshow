@@ -1,0 +1,9 @@
+{
+  "buildCommand": null,
+  "outputDirectory": "dist",
+  "framework": null,
+  "rewrites": [
+    { "source": "/:project", "destination": "/:project/index.html" }
+  ],
+  "trailingSlash": true
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "essay",
+    "title": "行业观察笔记",
+    "description": "关于 AI 如何改变创意行业工作方式的观察与思考",
+    "style": "auto",
+    "date": "2026-06",
+    "project_url": "",
+    "path": "/essay/",
+    "hasDeck": false
+  },
+  {
+    "name": "sample",
+    "title": "Webshow 示例项目",
+    "description": "这是一个用 guizang-ppt-skill 生成网页展示的示例项目",
+    "style": "auto",
+    "date": "2026-07",
+    "project_url": "",
+    "path": "/sample/",
+    "hasDeck": false
+  }
+]

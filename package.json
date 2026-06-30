@@ -1,0 +1,16 @@
+{
+  "name": "webshow",
+  "version": "1.0.0",
+  "description": "AI 项目成果展示站 — 用 guizang-ppt-skill 排版生成网页并发布",
+  "private": true,
+  "scripts": {
+    "generate": "node scripts/generate.js --all && node scripts/build-index.js",
+    "generate:one": "node scripts/generate.js",
+    "build-index": "node scripts/build-index.js",
+    "init": "node scripts/init-project.js",
+    "validate": "node scripts/validate.js"
+  },
+  "devDependencies": {
+    "vercel": "^54.18.3"
+  }
+}

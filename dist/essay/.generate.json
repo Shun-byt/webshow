@@ -1,0 +1,14 @@
+{
+  "project": "essay",
+  "style": "瑞士国际主义 (Style B)",
+  "styleKey": "b",
+  "theme": "ikb",
+  "slides": 8,
+  "title": "行业观察笔记",
+  "subtitle": "AI 时代的创作方式变迁",
+  "description": "关于 AI 如何改变创意行业工作方式的观察与思考",
+  "project_url": "",
+  "imageCount": 3,
+  "contentBody": "# 行业观察：AI 时代的创作方式变迁\n\n过去一年，AI 工具深刻改变了创意工作者的工作流。\n\n## 从工具到协作者\n\n不再是简单的\"人用工具\"，而是\"人与 AI 协作创作\"。\n\n## 观察点一：效率飞跃\n\n原型设计从周级缩短到小时级。迭代成本趋近于零。\n\n## 观察点二：质量门槛降低\n\n不是 AI 让作品变得更好，而是 AI 让\"及格线\"消失了。平庸不再被容忍。\n\n## 总结\n\n未来不属于 AI，也不属于人类，而属于懂得协作的人。",
+  "outputPath": "D:\\AI\\webshow\\dist\\essay\\index.html"
+}

@@ -1,0 +1,63 @@
+﻿name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "projects/**"
+      - "dist/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+    # 允许手动触发
+
+jobs:
+  generate-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 读取项目列表并输出摘要
+        id: projects
+        run: |
+          echo "=== 项目列表 ==="
+          for d in projects/*/; do
+            name=$(basename "$d")
+            if [ -f "$d/content.md" ]; then
+              title=$(head -20 "$d/content.md" | grep "^title:" | cut -d: -f2- | xargs)
+              echo "  - $name: $title"
+            fi
+          done
+          echo "=== dist/ 目录 ==="
+          ls -la dist/ 2>/dev/null || echo "(空)"
+
+      - name: 确保 dist 目录存在
+        run: mkdir -p dist
+
+      - name: 安装 Vercel CLI
+        run: npm install -g vercel
+
+      - name: 部署到 Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            vercel deploy \
+              --prod \
+              --token "$VERCEL_TOKEN" \
+              --cwd "${{ github.workspace }}" \
+              --yes
+          else
+            echo "VERCEL_TOKEN 未配置，跳过部署"
+            echo "请设置以下 GitHub Secrets:"
+            echo "  - VERCEL_TOKEN"
+            echo "  - VERCEL_ORG_ID"
+            echo "  - VERCEL_PROJECT_ID"
+          fi
