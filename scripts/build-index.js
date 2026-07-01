@@ -30,6 +30,7 @@ for (const d of dirs) {
   const raw = fs.readFileSync(contentPath, "utf-8");
   const meta = parseFrontmatter(raw);
   const distHtml = path.join(DIST_DIR, d.name, "index.html");
+  const hasDeck = fs.existsSync(distHtml);
   projects.push({
     name: d.name,
     title: meta.title || d.name,
@@ -38,11 +39,11 @@ for (const d of dirs) {
     date: meta.date || "",
     project_url: meta.project_url || "",
     path: "/" + d.name + "/",
-    hasDeck: fs.existsSync(distHtml),
+    hasDeck: hasDeck,
   });
 }
 
 const outDir = path.join(DIST_DIR, "api");
 if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "projects.json"), JSON.stringify(projects, null, 2), "utf-8");
-console.log("已生成 %d 个项目数据", projects.length);
+console.log("已生成 %d 个项目数据（%d 个有 deck）", projects.length, projects.filter(p => p.hasDeck).length);
