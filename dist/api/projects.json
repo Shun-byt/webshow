@@ -10,6 +10,16 @@
     "hasDeck": false
   },
   {
+    "name": "nanan-bidding",
+    "title": "nanan-bidding",
+    "description": "",
+    "style": "auto",
+    "date": "",
+    "project_url": "",
+    "path": "/nanan-bidding/",
+    "hasDeck": true
+  },
+  {
     "name": "sample",
     "title": "Webshow 示例项目",
     "description": "这是一个用 guizang-ppt-skill 生成网页展示的示例项目",
